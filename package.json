@@ -1,0 +1,8 @@
+{
+  "name": "portfolio-raihan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portofolio Muhammad Raihan Akbar dengan chatbot AI",
+  "engines": { "node": ">=18" },
+  "scripts": { "dev": "vercel dev" }
+}

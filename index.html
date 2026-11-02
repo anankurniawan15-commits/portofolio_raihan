@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muhammad Raihan Akbar | Portofolio</title>
+<meta name="description" content="Portofolio Muhammad Raihan Akbar, mahasiswa Informatika Universitas Gunadarma yang fokus di Python, Data Science, dan NLP.">
+<meta name="theme-color" content="#060818">
+<meta property="og:title" content="Muhammad Raihan Akbar | Portfolio">
+<meta property="og:description" content="Mahasiswa Informatika · Python · Data Science · NLP">
+<meta property="og:image" content="assets/foto-raihan.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060818'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='800' font-size='34' fill='%237b6bff'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Dancing+Script:wght@700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!--BODY-START-->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-logo">Raihan<span>.</span></div>
+  <div class="loader-bar"><i></i></div>
+</div>
+
+<canvas class="sky" id="sky" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="brand" data-link>Raihan<span>.</span></a>
+    <nav class="nav-links" id="navLinks" data-i18n-aria="nav.aria" aria-label="Navigasi utama">
+      <a href="#about" data-link data-i18n="nav.about">Tentang</a>
+      <a href="#skills" data-link data-i18n="nav.skills">Keahlian</a>
+      <a href="#projects" data-link data-i18n="nav.projects">Proyek</a>
+      <a href="#experience" data-link data-i18n="nav.experience">Pengalaman</a>
+      <a href="#organization" data-link data-i18n="nav.organization">Organisasi</a>
+      <a href="#awards" data-link data-i18n="nav.awards">Prestasi</a>
+      <a href="#certificates" data-link data-i18n="nav.certificates">Sertifikat</a>
+      <a href="#recap" data-link data-i18n="nav.recap">Rekap</a>
+      <a href="#frames" data-link data-i18n="nav.cv">CV</a>
+      <a href="#links" data-link data-i18n="nav.links">Tautan</a>
+      <a href="#contact" data-link data-i18n="nav.contact">Kontak</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Pilih bahasa" data-active="id">
+        <span class="lang-thumb" aria-hidden="true"></span>
+        <button type="button" data-lang="id" lang="id" title="Bahasa Indonesia">ID</button>
+        <button type="button" data-lang="en" lang="en" title="English">EN</button>
+      </div>
+      <button class="nav-toggle" id="navToggle" data-i18n-aria="nav.open" aria-label="Buka menu" aria-expanded="false"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <canvas class="lanyard-strap" id="strap" aria-hidden="true"></canvas>
+    <div class="hero-grid container">
+      <div class="hero-copy">
+        <p class="eyebrow reveal" data-i18n="hero.eyebrow">Selamat datang di portofolio saya</p>
+        <h1 class="hero-title reveal"><span data-i18n="hero.hi">Halo, saya</span> <span class="grad" id="heroName">Muhammad Raihan Akbar</span></h1>
+        <p class="hero-role reveal"><span id="roleText">Mahasiswa Informatika</span><i class="caret"></i></p>
+        <p class="hero-desc reveal" id="heroDesc"></p>
+        <div class="hero-actions reveal" id="heroActions"></div>
+        <p class="hero-status reveal"><i></i><span data-i18n="hero.status">Asisten Laboratorium Informatika · Universitas Gunadarma</span></p>
+      </div>
+      <div class="hero-visual" id="heroVisual">
+        <p class="drag-hint" id="dragHint"></p>
+      </div>
+    </div>
+    <div class="idcard" id="idcard" role="img" data-i18n-aria="idc.aria" aria-label="Kartu identitas Muhammad Raihan Akbar. Bisa ditarik dan diayun.">
+      <div class="idcard-clip"><i></i></div>
+      <div class="idcard-inner">
+        <div class="idc-face idc-front">
+          <div class="idc-top"><span class="idc-logo">Raihan<b>.</b></span><span class="idc-tag" data-i18n="idc.tag">ASISTEN LAB</span></div>
+          <div class="idc-photo"><img id="idcPhoto" alt="" draggable="false"><span class="idc-initials" id="idcInitials"></span><span class="idc-sign">Raihan</span></div>
+          <div class="idc-name">Muhammad Raihan Akbar</div>
+          <div class="idc-meta">Python · Data Science · NLP</div>
+          <div class="idc-bottom"><span class="barcode" aria-hidden="true"></span><span class="idc-uni" data-i18n-html="idc.uni">UNIVERSITAS<br>GUNADARMA</span></div>
+        </div>
+        <div class="idc-face idc-back">
+          <div class="idc-top"><span class="idc-logo">Raihan<b>.</b></span><span class="idc-tag" data-i18n="idc.backTag">KONTAK</span></div>
+          <div class="idc-back-body">
+            <p class="idc-back-hi" data-i18n="idc.hi">Halo!</p>
+            <p class="idc-back-txt" data-i18n="idc.text">Terima kasih sudah mampir. Mau ngobrol soal data, NLP, atau kolaborasi?</p>
+            <ul class="idc-back-list" id="idcBackList"></ul>
+          </div>
+          <div class="idc-back-foot" data-i18n="idc.flip">Ketuk 2× untuk membalik</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="eyebrow" data-i18n="about.eyebrow">Kenali saya lebih dekat</p>
+        <h2 data-i18n="about.title">Tentang Saya</h2>
+        <p class="sec-sub" data-i18n="about.sub">Sedikit cerita tentang latar belakang dan minat saya di dunia teknologi.</p>
+      </header>
+      <div class="about-grid">
+        <div class="about-main">
+          <div class="about-text reveal" id="aboutText"></div>
+          <div class="edu-list reveal" id="eduList"></div>
+          <div class="stats reveal" id="stats"></div>
+        </div>
+        <aside class="interests reveal">
+          <h3 class="mini-title" data-i18n="about.interests">Minat</h3>
+          <div class="interest-grid" id="interestGrid"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="eyebrow" data-i18n="skills.eyebrow">Yang saya kuasai</p>
+        <h2 data-i18n="skills.title">Keahlian &amp; Teknologi</h2>
+        <p class="sec-sub" data-i18n="skills.sub">Bahasa, perangkat, dan kemampuan yang saya pelajari dan gunakan.</p>
+      </header>
+      <div class="filters reveal" id="skillFilters" role="tablist" data-i18n-aria="skills.aria" aria-label="Filter kategori keahlian"></div>
+      <div class="skill-grid" id="skillGrid"></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="eyebrow" data-i18n="projects.eyebrow">Karya pilihan</p>
+        <h2 data-i18n="projects.title">Proyek</h2>
+        <p class="sec-sub" data-i18n="projects.sub">Proyek yang sudah saya kerjakan, dari model NLP sampai chatbot AI di website ini.</p>
+      </header>
+      <div class="project-grid" id="projectGrid"></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="eyebrow" data-i18n="exp.eyebrow">Perjalanan saya sejauh ini</p>
+        <h2 data-i18n="exp.title">Linimasa Perjalanan</h2>
+        <p class="sec-sub" data-i18n="exp.sub">Pendidikan, organisasi, dan pengalaman yang membentuk kemampuan saya saat ini.</p>
+      </header>
+      <div class="timeline" id="timeline"><div class="tl-line"><i id="tlFill"></i></div></div>
+    </div>
+  </section>
+
+  <!-- ORGANISASI -->
+  <section class="section" id="organization">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="eyebrow" data-i18n="org.eyebrow">Organisasi &amp; Komunitas</p>
+        <h2 data-i18n="org.title">Organisasi &amp; Kegiatan</h2>
+        <p class="sec-sub" data-i18n="org.sub">Himpunan, laboratorium, dan komunitas tempat saya berkembang. Klik kartunya untuk melihat apa saja yang saya lakukan di sana.</p>
+      </header>
+      <div class="org-intro">
+        <div class="org-copy reveal" id="orgCopy"></div>
+        <div class="card-stage" id="cardStage" data-i18n-aria="org.stageAria" aria-label="Kartu organisasi: tarik untuk mengayun, klik untuk melihat kegiatan"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESTASI -->
+  <section class="section" id="awards">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="eyebrow" data-i18n="awards.eyebrow">Pencapaian</p>
+        <h2 data-i18n="awards.title">Prestasi &amp; Lomba</h2>
+        <p class="sec-sub" data-i18n="awards.sub">Kompetisi yang saya ikuti untuk menguji kemampuan pemrograman.</p>
+      </header>
+      <div id="awardList"></div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section class="section" id="certificates">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="eyebrow" data-i18n="certs.eyebrow">Bukti belajar</p>
+        <h2 data-i18n="certs.title">Sertifikat</h2>
+        <p class="sec-sub" data-i18n="certs.sub">Sertifikat dikelompokkan per jenis: pelatihan, kepanitiaan, lomba, seminar, dan komunitas.</p>
+      </header>
+      <div class="filters reveal" id="certTabs" role="tablist" data-i18n-aria="certs.aria" aria-label="Kategori sertifikat"></div>
+      <div class="cert-grid" id="certGrid"></div>
+    </div>
+  </section>
+
+  <!-- REKAP (TABEL) -->
+  <section class="section" id="recap">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="eyebrow" data-i18n="recap.eyebrow">Tabel data</p>
+        <h2 data-i18n="recap.title">Rekap Kegiatan</h2>
+        <p class="sec-sub" data-i18n="recap.sub">Semua kegiatan, peran, dan buktinya dalam satu tabel. Cari, saring per kategori, atau klik judul kolom untuk mengurutkan.</p>
+      </header>
+      <div class="table-tools reveal">
+        <label class="search-box" for="tblSearch">
+          <span class="sr-only" data-i18n="recap.searchLabel">Cari kegiatan</span>
+          <input id="tblSearch" type="search" data-i18n-ph="recap.search" placeholder="Cari kegiatan, peran, atau penyelenggara…" autocomplete="off">
+        </label>
+        <label class="select-box" for="tblCat">
+          <span class="sr-only" data-i18n="recap.filterLabel">Filter kategori</span>
+          <select id="tblCat"></select>
+        </label>
+      </div>
+      <div class="table-wrap reveal">
+        <table class="data-table" id="recapTable">
+          <caption class="sr-only" data-i18n="recap.caption">Rekap kegiatan, peran, kategori, periode, dan bukti Muhammad Raihan Akbar</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-no" data-i18n="recap.no">No</th>
+              <th scope="col"><button type="button" data-sort="title" data-i18n="recap.activity">Kegiatan</button></th>
+              <th scope="col"><button type="button" data-sort="role" data-i18n="recap.role">Peran</button></th>
+              <th scope="col"><button type="button" data-sort="cat" data-i18n="recap.cat">Kategori</button></th>
+              <th scope="col"><button type="button" data-sort="sort" data-i18n="recap.period">Periode</button></th>
+              <th scope="col" data-i18n="recap.proof">Bukti</th>
+            </tr>
+          </thead>
+          <tbody id="recapBody"></tbody>
+        </table>
+        <p class="table-empty" id="tblEmpty" hidden data-i18n="recap.empty">Tidak ada kegiatan yang cocok. Coba kata kunci lain.</p>
+      </div>
+      <div class="table-foot reveal" id="tblFoot"></div>
+    </div>
+  </section>
+
+  <!-- FRAME -->
+  <section class="section" id="frames">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="eyebrow" data-i18n="frames.eyebrow">Bingkai tertanam</p>
+        <h2 data-i18n="frames.title">CV &amp; Lokasi</h2>
+        <p class="sec-sub" data-i18n="frames.sub">Lihat CV saya dan lokasi kampus langsung dari halaman ini, tanpa pindah tab.</p>
+      </header>
+      <div class="browser reveal">
+        <div class="browser-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="browser-tabs" id="frameTabs" role="tablist" data-i18n-aria="frames.tabs" aria-label="Pilih frame"></div>
+        </div>
+        <div class="browser-url">
+          <span class="url-text" id="frameUrl"></span>
+          <a class="url-open" id="frameOpen" target="_blank" rel="noopener"></a>
+        </div>
+        <div class="browser-view" id="frameView"></div>
+      </div>
+      <p class="frame-note reveal" id="frameNote"></p>
+    </div>
+  </section>
+
+  <!-- LINKS -->
+  <section class="section" id="links">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="eyebrow" data-i18n="links.eyebrow">Tautan berguna</p>
+        <h2 data-i18n="links.title">Tautan</h2>
+        <p class="sec-sub" data-i18n="links.sub">Profil saya, kampus dan lab, komunitas, serta tools yang saya pakai untuk belajar data science.</p>
+      </header>
+      <div class="link-groups" id="linkGroups"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="eyebrow" data-i18n="contact.eyebrow">Mari terhubung</p>
+        <h2 data-i18n="contact.title">Hubungi Saya</h2>
+        <p class="sec-sub" data-i18n="contact.sub">Punya project, pertanyaan, atau ingin berkolaborasi? Jangan ragu untuk menghubungi saya.</p>
+      </header>
+      <div class="contact-grid">
+        <div class="contact-cards reveal" id="contactCards"></div>
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field"><label for="cf-name"><span data-i18n="form.name">Nama</span> <b>*</b></label><input id="cf-name" name="name" type="text" data-i18n-ph="form.namePh" placeholder="Nama lengkap kamu" required autocomplete="name"><small class="field-err" data-i18n="form.nameErr">Isi nama minimal 2 huruf.</small></div>
+            <div class="field"><label for="cf-email"><span data-i18n="form.email">Email</span> <b>*</b></label><input id="cf-email" name="email" type="email" data-i18n-ph="form.emailPh" placeholder="email@contoh.com" required autocomplete="email"><small class="field-err" data-i18n="form.emailErr">Format email belum benar.</small></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="cf-org"><span data-i18n="form.org">Instansi</span> <span data-i18n="form.optional">(opsional)</span></label><input id="cf-org" name="org" type="text" data-i18n-ph="form.orgPh" placeholder="Kampus, perusahaan, atau komunitas" autocomplete="organization"></div>
+            <div class="field"><label for="cf-topic"><span data-i18n="form.topic">Keperluan</span> <b>*</b></label>
+              <select id="cf-topic" name="topic" required>
+                <option value="" data-i18n="form.topicPh">Pilih keperluan…</option>
+                <option data-i18n="form.t1">Kolaborasi proyek</option>
+                <option data-i18n="form.t2">Tawaran magang / pekerjaan</option>
+                <option data-i18n="form.t3">Tanya seputar praktikum</option>
+                <option data-i18n="form.t4">Undangan acara / pembicara</option>
+                <option data-i18n="form.t5">Lainnya</option>
+              </select><small class="field-err" data-i18n="form.topicErr">Pilih salah satu keperluan.</small></div>
+          </div>
+          <fieldset class="field">
+            <legend data-i18n="form.reply">Balas lewat</legend>
+            <div class="radio-row">
+              <label class="radio"><input type="radio" name="reply" value="Email" checked><span>Email</span></label>
+              <label class="radio"><input type="radio" name="reply" value="LinkedIn"><span>LinkedIn</span></label>
+              <label class="radio"><input type="radio" name="reply" value="Bebas"><span data-i18n="form.any">Mana saja</span></label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="cf-msg"><span data-i18n="form.msg">Pesan</span> <b>*</b></label><textarea id="cf-msg" name="message" rows="5" maxlength="500" data-i18n-ph="form.msgPh" placeholder="Ceritakan tentang project atau pertanyaanmu…" required></textarea>
+            <div class="field-meta"><small class="field-err" data-i18n="form.msgErr">Tulis pesan minimal 10 karakter.</small><small class="counter" id="cfCount">0 / 500</small></div></div>
+          <label class="check"><input type="checkbox" id="cf-agree" name="agree" required><span data-i18n="form.agree">Saya setuju data ini hanya dipakai untuk membalas pesan saya.</span></label>
+          <div class="form-actions">
+            <button class="btn btn-ghost" type="reset" id="cf-reset" data-i18n="form.reset">Kosongkan</button>
+            <button class="btn btn-primary" type="submit" id="cf-submit"></button>
+          </div>
+          <p class="form-note" id="formNote" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- DETAIL PROJECT (route #/project/slug) -->
+<section class="detail" id="detail" hidden></section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <a href="#home" class="brand" data-link>Raihan<span>.</span></a>
+    <p class="footer-copy" id="footerCopy"></p>
+    <div class="footer-social" id="footerSocial"></div>
+    <a href="#home" class="to-top" data-link data-i18n-aria="footer.top" aria-label="Kembali ke atas" id="toTop"></a>
+  </div>
+</footer>
+
+<!-- MODAL SERTIFIKAT -->
+<div class="modal" id="certModal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <button class="modal-x" data-close data-i18n-aria="common.close" aria-label="Tutup"></button>
+    <div id="certModalBody"></div>
+  </div>
+</div>
+
+<!-- PANEL KEGIATAN ORGANISASI -->
+<div class="sheet" id="orgSheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-bg" data-sheetclose></div>
+  <div class="sheet-panel">
+    <button class="sheet-x" type="button" data-sheetclose data-i18n-aria="common.close" aria-label="Tutup"></button>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<!-- LIGHTBOX DOKUMENTASI -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" data-i18n-aria="lb.aria" aria-label="Dokumentasi foto">
+  <div class="lb-bg" data-lbclose></div>
+  <header class="lb-top"><div class="lb-title"><b id="lbTitle"></b><span id="lbCount"></span></div>
+    <button class="lb-btn" id="lbPlay" aria-label="Putar slideshow"></button><button class="lb-btn" data-lbclose data-i18n-aria="common.close" aria-label="Tutup"></button></header>
+  <div class="lb-stage" id="lbStage"></div>
+  <button class="lb-nav lb-prev" id="lbPrev" data-i18n-aria="lb.prev" aria-label="Foto sebelumnya"></button>
+  <button class="lb-nav lb-next" id="lbNext" data-i18n-aria="lb.next" aria-label="Foto berikutnya"></button>
+  <p class="lb-cap" id="lbCap"></p>
+  <div class="lb-thumbs" id="lbThumbs"></div>
+  <div class="lb-progress"><i id="lbProg"></i></div>
+</div>
+
+<!-- CHATBOT -->
+<div class="chat" id="chat">
+  <div class="chat-teaser" id="chatTeaser" hidden>
+    <button class="chat-teaser-x" id="chatTeaserX" data-i18n-aria="chat.hide" aria-label="Sembunyikan"></button>
+    <p data-i18n-html="chat.teaser"><b>Hai!</b> Mau tahu tentang Raihan dengan cepat? Tanya aku aja.</p>
+  </div>
+  <section class="chat-panel" id="chatPanel" data-i18n-aria="chat.aria" aria-label="Chat dengan Raihan AI" hidden>
+    <header class="chat-head">
+      <div class="chat-avatar"><img id="chatAvatar" alt=""><i></i></div>
+      <div class="chat-who"><b>Raihan AI</b><span id="chatStatus" data-i18n="chat.status">Online · asisten virtual Raihan</span></div>
+      <button class="chat-icon-btn" id="chatReset" data-i18n-aria="chat.reset" data-i18n-title="chat.resetShort" aria-label="Mulai ulang percakapan" title="Mulai ulang"></button>
+      <button class="chat-icon-btn" id="chatClose" data-i18n-aria="chat.close" data-i18n-title="common.close" aria-label="Tutup chat" title="Tutup"></button>
+    </header>
+    <div class="chat-body" id="chatBody" aria-live="polite"></div>
+    <div class="chat-suggest" id="chatSuggest"></div>
+    <form class="chat-input" id="chatForm">
+      <label for="chatText" class="sr-only" data-i18n="chat.inputLabel">Tulis pertanyaan</label>
+      <textarea id="chatText" rows="1" maxlength="500" data-i18n-ph="chat.placeholder" placeholder="Tanya soal keahlian, proyek, pengalaman…"></textarea>
+      <button type="submit" id="chatSend" data-i18n-aria="chat.send" aria-label="Kirim"></button>
+    </form>
+    <p class="chat-foot" id="chatFoot" data-i18n="chat.foot">AI bisa keliru. Info resmi ada di CV Raihan.</p>
+  </section>
+  <button class="chat-fab" id="chatFab" data-i18n-aria="chat.fab" aria-label="Buka chat dengan Raihan AI" aria-expanded="false">
+    <span class="fab-ring"></span><span class="fab-ico" id="fabIco"></span>
+  </button>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/data.en.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/lanyard.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="js/sections.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/app.js"></script>
+<!--BODY-END-->
+</body>
+</html>

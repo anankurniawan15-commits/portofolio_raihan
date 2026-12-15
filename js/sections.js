@@ -195,7 +195,7 @@
         <span class="award-shine"></span>
       </button>
       <div class="award-body">
-        <span class="award-badge">${icon("trophy")}${t("awards.badge")}</span>
+        <span class="award-badge">${icon("trophy")}${esc(a.badge || t("awards.badge"))}</span>
         <h3>${esc(a.title)}</h3>
         <p class="award-event">${esc(a.event)}</p>
         <p class="award-org">${esc(t("awards.by", { org: a.org }))}</p>

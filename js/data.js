@@ -10,22 +10,22 @@ const PORTFOLIO = {
     initials: "MRA",
     role: "Mahasiswa Informatika",
     position: "Asisten Laboratorium Informatika",
-    roles: ["Pengembang Python", "Penggiat NLP", "Asisten Lab Informatika", "Pembelajar Data Science"],
+    roles: ["Pengembang AI & Computer Vision", "Pengembang Front End", "Asisten Lab Informatika", "Penggiat IoT & Robotika"],
     university: "Universitas Gunadarma",
     location: "Depok, Jawa Barat",
     photo: "assets/foto-raihan.webp",
     cv: "assets/CV_Muhammad_Raihan_Akbar.pdf",
     tagline:
-      "Mahasiswa Informatika Universitas Gunadarma dan Asisten Laboratorium Informatika yang fokus di Python, data science, dan Natural Language Processing. Suka mengubah data mentah jadi model yang berguna, dan senang berbagi ilmu lewat mengajar.",
+      "Mahasiswa Informatika Universitas Gunadarma dan Asisten Laboratorium Informatika yang fokus di Python, kecerdasan buatan, computer vision, dan IoT. Suka mengubah ide menjadi sistem yang bisa dipakai, dan senang berbagi ilmu lewat mengajar.",
     about: [
       "Saya mahasiswa aktif Informatika di Universitas Gunadarma dengan minat besar pada pemrograman dan teknologi informasi. Python adalah bahasa utama saya, terutama untuk pengolahan data, machine learning, dan NLP.",
-      "Di luar kelas, saya aktif di Divisi Akademik Himpunan Mahasiswa Teknik Informatika dan terlibat di lima kepanitiaan, mulai dari koordinator lapangan DevLaunch 2026 sampai pengajar Python di Inspection Controlling. Saya juga finalis Programming Competition CodeFest 4.0, anggota Komunita Kementerian Keuangan, dan kini dipercaya menjadi Asisten Laboratorium Informatika."
+      "Di luar kelas, saya aktif di Divisi Akademik Himpunan Mahasiswa Teknik Informatika dan terlibat di lima kepanitiaan, mulai dari koordinator lapangan DevLaunch 2026 sampai pengajar Python di Inspection Controlling. Di lomba, saya meraih Juara 3 AI Innovation KOMPRES 16 lewat ARMOR, Harapan 2 UG-GBIC Festival 2026 lewat JejakPangan, dan menjadi finalis CodeFest 4.0. Kini saya dipercaya menjadi Asisten Laboratorium Informatika dan sedang memperdalam robotika bersama tim UG-VORTEX."
     ],
     stats: [
       { value: "3.94", label: "IPK sementara" },
       { value: "5", label: "Kepanitiaan" },
-      { value: "8", label: "Sertifikat" },
-      { value: "1", label: "Finalis lomba" }
+      { value: "11", label: "Sertifikat" },
+      { value: "3", label: "Prestasi lomba" }
     ]
   },
 
@@ -52,10 +52,12 @@ const PORTFOLIO = {
     { icon: "sparkles", label: "Kecerdasan Buatan" },
     { icon: "terminal", label: "Pemrograman Python" },
     { icon: "presentation", label: "Mengajar & Mentoring" },
-    { icon: "network", label: "Jaringan Komputer" }
+    { icon: "network", label: "Jaringan Komputer" },
+    { icon: "eye", label: "Computer Vision" },
+    { icon: "cpu", label: "IoT & Robotika" }
   ],
 
-  skillCategories: ["Pemrograman", "Data & AI", "Perangkat", "Jaringan", "Nonteknis"],
+  skillCategories: ["Pemrograman", "Data & AI", "Perangkat", "Jaringan", "Nonteknis", "Web", "IoT & Robotika"],
   skills: [
     { name: "Python", cat: "Pemrograman", icon: "terminal" },
     { name: "Natural Language Processing", cat: "Data & AI", icon: "cpu" },
@@ -71,10 +73,138 @@ const PORTFOLIO = {
     { name: "Mengajar & Membimbing", cat: "Nonteknis", icon: "presentation" },
     { name: "Pemecahan Masalah", cat: "Nonteknis", icon: "lightbulb" },
     { name: "Manajemen Waktu", cat: "Nonteknis", icon: "clock" },
-    { name: "Adaptasi", cat: "Nonteknis", icon: "refresh" }
+    { name: "Adaptasi", cat: "Nonteknis", icon: "refresh" },
+    { name: "Computer Vision (InsightFace)", cat: "Data & AI", icon: "eye" },
+    { name: "HTML & CSS", cat: "Web", icon: "code" },
+    { name: "JavaScript", cat: "Web", icon: "code" },
+    { name: "Three.js", cat: "Web", icon: "layers" },
+    { name: "Aksesibilitas Web (WCAG)", cat: "Web", icon: "users" },
+    { name: "ESP32 & Sensor", cat: "IoT & Robotika", icon: "cpu" },
+    { name: "Simulasi Wokwi", cat: "IoT & Robotika", icon: "terminal" },
+    { name: "Robot Line Follower", cat: "IoT & Robotika", icon: "bot" },
+    { name: "Kepemimpinan Tim", cat: "Nonteknis", icon: "users" }
   ],
 
   projects: [
+    {
+      slug: "armor",
+      category: "AI & Computer Vision",
+      title: "ARMOR: AI-Aware Identity Protection",
+      context: "KOMPRES 16 · Juara 3 AI Innovation",
+      period: "Okt 2026",
+      cover: "vision",
+      summary:
+        "AI Safety Gateway multimodal yang memeriksa permintaan ke layanan AI generatif sebelum konten dibuat, untuk mencegah penyalahgunaan wajah dan suara seseorang.",
+      tags: ["Python", "InsightFace", "ArcFace", "Computer Vision", "FastAPI", "NLP"],
+      repo: "",
+      overview:
+        "ARMOR (AI-Aware Identity Protection) adalah AI Safety Gateway multimodal untuk pelindungan wajah dan suara dari penyalahgunaan AI generatif. Proyek tim 4 orang ini meraih Juara 3 kategori AI Innovation di KOMPRES 16 Universitas Gunadarma. Saya berperan sebagai General Manager sekaligus pengembang sistem AI computer vision dan front end.",
+      problem:
+        "AI generatif memudahkan siapa pun membuat foto, video, dan suara realistis memakai identitas orang lain tanpa izin, misalnya video deepfake pejabat untuk penipuan. Solusi yang ada umumnya baru bekerja setelah konten dibuat dan tersebar.",
+      solution:
+        "ARMOR berdiri di depan layanan AI generatif. Setiap permintaan gambar, video, atau audio diperiksa lima komponen AI (Face AI, Voice AI, Text Identity Matcher, Intent AI, dan Risk AI), lalu policy engine deterministik memutuskan ALLOW, REVIEW, atau DENY beserta alasan dan saran perbaikan.",
+      features: [
+        "Face AI untuk gambar dan video: deteksi SCRFD dan embedding ArcFace (InsightFace), dicocokkan dengan cosine similarity",
+        "Perlindungan dua lapis: perlindungan umum untuk semua orang dan perlindungan personal lewat Identity Lock",
+        "Kotak consent, lingkaran tepercaya, dan mode wali bagi pemilik identitas",
+        "Policy engine yang bisa diaudit dengan penjelasan keputusan (ARMOR Explain)",
+        "Output Guard dan ARMOR Shield untuk menandai konten yang diizinkan",
+        "Database biometrik opt-in sesuai UU Pelindungan Data Pribadi"
+      ],
+      process: [
+        "Merumuskan masalah dan memimpin pembagian tugas tim sebagai General Manager",
+        "Eksperimen awal pengenalan wajah dengan dataset publik",
+        "Merevisi desain menjadi registry opt-in dengan pipeline enrollment dan inferensi yang sama",
+        "Membangun Face AI dan antarmuka front end",
+        "Uji fungsional, uji keamanan, dan penyusunan proposal"
+      ],
+      challenges: [
+        "Akurasi rendah di kondisi nyata karena preprocessing galeri berbeda dari jalur inferensi",
+        "Menyeimbangkan perlindungan identitas dengan prinsip pelindungan data pribadi",
+        "Mengoordinasikan banyak komponen AI dalam satu alur keputusan"
+      ],
+      result:
+        "Meraih Juara 3 kategori AI Innovation di KOMPRES 16 (Oktober 2026). Backend lulus 46 tes otomatis dengan pytest, termasuk tiga skenario end-to-end ALLOW, REVIEW, dan DENY."
+    },
+    {
+      slug: "cekguard-edu",
+      category: "Web App & Edukasi",
+      title: "CekGuard Edu",
+      context: "USB 2026 · Software Development",
+      period: "Okt 2026",
+      cover: "web",
+      summary:
+        "Ekosistem pembelajaran keamanan digital yang cerdas dan inklusif. Pelajar memeriksa komentar, pesan, tautan, video YouTube, atau transkrip telepon yang mencurigakan, lalu belajar dari kasus itu.",
+      tags: ["HTML", "CSS", "JavaScript", "Three.js", "Web Speech API", "Claude API"],
+      repo: "https://github.com/raihan6027-dotcom/cekguardedu",
+      overview:
+        "CekGuard Edu adalah aplikasi web untuk pelajar dan mahasiswa yang dibuat tim Colokan (3 orang) untuk lomba Software Development USB 2026. Setiap pemeriksaan mengikuti empat langkah: Deteksi, Jelaskan, Pelajari, Bertindak. Saya berperan sebagai pengembang front end dan UI/UX.",
+      problem:
+        "Pelajar setiap hari terpapar promosi judi online, phishing, dan penipuan digital. Pemblokiran hanya memberi label \"berbahaya\" tanpa penjelasan, sedangkan materi literasi digital bersifat teoretis dan tidak berasal dari konten yang benar-benar mereka temui.",
+      solution:
+        "Pengguna menempelkan konten yang mereka temui. Sistem menyorot indikator berisiko langsung di teks, menjelaskan alasannya dalam tiga tingkat bahasa, mengubah kasus itu menjadi soal latihan, lalu menyarankan tindakan aman dan kanal pelaporan resmi.",
+      features: [
+        "Pemeriksa komentar dan pesan (CekJudol dan penipuan) dengan normalisasi teks samaran",
+        "CekLink: pemeriksa URL tanpa membuka tautannya",
+        "Pemeriksa tautan video YouTube dan transkrip telepon",
+        "Penjelasan tiga tingkat bahasa yang bisa dibacakan",
+        "Modul, kuis dari kasus pengguna, dan AI Tutor dengan mode luring",
+        "Dasbor guru dan institusi, serta fitur aksesibilitas lengkap"
+      ],
+      process: [
+        "Membuat mockup antarmuka 13 panel",
+        "Membangun antarmuka multi-layar dengan HTML, CSS, dan JavaScript tanpa framework",
+        "Menambahkan grafis 3D (Three.js) serta suara dan pembaca teks (Web Audio dan Web Speech API)",
+        "Mengintegrasikan AI Tutor berbasis Claude dengan bank jawaban lokal untuk mode luring",
+        "Audit aksesibilitas dengan axe-core dan pengujian black-box dengan Playwright"
+      ],
+      challenges: [
+        "Memenuhi rasio kontras WCAG tanpa mengorbankan tampilan",
+        "Menjaga AI Tutor tetap berfungsi tanpa koneksi AI",
+        "Membuat antarmuka tetap nyaman di layar ponsel 360 px"
+      ],
+      result:
+        "Antarmuka lolos audit otomatis WCAG 2.2 AA tanpa pelanggaran di 7 halaman, dan 25 dari 25 skenario uji black-box lulus. Pemeriksa URL benar pada 28 dari 30 contoh tanpa satu pun salah tuduh pada situs resmi."
+    },
+    {
+      slug: "jejakpangan",
+      category: "IoT & Bisnis Digital",
+      title: "JejakPangan",
+      context: "UG-GBIC Festival 2026 · Harapan 2",
+      period: "Okt 2026",
+      cover: "iot",
+      summary:
+        "Sistem paspor digital dan transparansi keamanan pangan berbasis IoT untuk mencegah keracunan di dapur produksi makanan massal seperti katering.",
+      tags: ["ESP32", "DS18B20", "SHT31", "Wokwi", "IoT", "QR Code"],
+      repo: "",
+      overview:
+        "JejakPangan adalah ide bisnis tim Jaga Piring (4 orang) untuk UG-GBIC Festival 2026 kategori Produk Teknologi dan Bisnis Digital, dan meraih Harapan 2. Saya berperan sebagai CEO (Product & Business) dan ikut merancang node sensornya. Dari proyek inilah saya kembali tertarik pada robotika.",
+      problem:
+        "Kasus keracunan pangan massal terus berulang. Di dapur katering, suhu dan waktu masih dicatat manual, risiko setelah makanan dimasak tidak terpantau, dan sumber masalah sulit ditelusuri saat insiden terjadi.",
+      solution:
+        "Setiap batch bahan diberi paspor digital berbasis QR yang merekam riwayatnya di lima titik kontrol. Node sensor merekam suhu, kelembapan, dan pintu chiller secara otomatis, lalu risk engine menghitung paparan suhu dan waktu menjadi status Aman, Waspada, atau Tahan.",
+      features: [
+        "Paspor pangan QR per batch dari penerimaan bahan sampai diterima klien",
+        "Node sensor ESP32 dengan DS18B20, SHT31, dan reed switch",
+        "Risk engine berbasis prinsip HACCP dengan status Aman, Waspada, dan Tahan",
+        "Timer masak sampai konsumsi yang melibatkan klien penerima",
+        "Halaman transparansi untuk konsumen lewat scan QR"
+      ],
+      process: [
+        "Riset masalah keracunan pangan dan kebutuhan dapur katering",
+        "Merancang arsitektur tiga lapis: perangkat, cloud, dan transparansi",
+        "Merancang node sensor ESP32 dan menyimulasikan rangkaiannya di Wokwi",
+        "Menyusun model bisnis, analisis keuangan, dan rencana validasi ke katering",
+        "Pitching di UG-GBIC Festival 2026"
+      ],
+      challenges: [
+        "Perakitan fisik belum siap didemokan, sehingga rangkaian dibuktikan lewat simulasi Wokwi",
+        "Menjaga beban kerja petugas dapur tetap ringan (hanya 3 kali scan per batch)",
+        "Menyusun harga yang terjangkau tetapi tetap menguntungkan"
+      ],
+      result:
+        "Meraih Harapan 2 kategori Produk Teknologi dan Bisnis Digital di UG-GBIC Festival 2026 (10 Oktober 2026)."
+    },
     {
       slug: "nlp-kesehatan-reproduksi",
       category: "Natural Language Processing",
@@ -149,6 +279,40 @@ const PORTFOLIO = {
       ],
       result:
         "Pengunjung bisa mendapat jawaban tentang saya dalam hitungan detik, dan chatbot ini sekaligus menjadi demo langsung kemampuan saya di bidang AI."
+    },
+    {
+      slug: "robot-line-follower",
+      category: "Robotika",
+      title: "Robot Line Follower",
+      context: "Proyek robotika SMA (kelas 12)",
+      period: "2024",
+      cover: "robot",
+      summary:
+        "Robot yang bergerak mengikuti garis di lintasan. Saya mengerjakan seluruh tahapnya, dari perakitan dan pemrograman sampai pengujian.",
+      tags: ["Robotika", "Sensor Garis", "Mikrokontroler", "Motor DC"],
+      repo: "",
+      overview:
+        "Proyek robotika pertama saya saat kelas 12 SMA dan sempat dibawa ke lomba line follower. Pengalaman inilah yang membuat saya tertarik pada robotika sejak awal.",
+      problem:
+        "Robot harus bisa membaca garis di lintasan lalu mengatur gerak motornya sendiri supaya tetap berada di jalur, termasuk saat melewati tikungan.",
+      solution:
+        "Membaca posisi garis dengan sensor di bagian bawah robot, lalu mengatur kecepatan motor kiri dan kanan berdasarkan hasil pembacaan itu.",
+      features: [
+        "Membaca posisi garis dengan sensor",
+        "Mengatur kecepatan motor kiri dan kanan untuk berbelok",
+        "Diuji langsung di lintasan lomba"
+      ],
+      process: [
+        "Merakit badan robot, sensor, dan motor",
+        "Memprogram logika membaca sensor dan menggerakkan motor",
+        "Menguji dan menyetel robot di lintasan"
+      ],
+      challenges: [
+        "Menjaga robot tetap di garis saat melewati tikungan tajam",
+        "Menyeimbangkan kecepatan dengan kestabilan"
+      ],
+      result:
+        "Pengalaman langsung membangun robot dari nol, yang kini menjadi bekal saya bergabung dengan tim robotika UG-VORTEX."
     }
   ],
 
@@ -180,11 +344,11 @@ const PORTFOLIO = {
       tags: ["NLP", "Machine Learning", "Python"]
     },
     {
-      period: "2026 – Sekarang",
+      period: "Okt 2026 – Sekarang",
       title: "Asisten Laboratorium Informatika",
       org: "Universitas Gunadarma",
       icon: "terminal",
-      desc: "Membantu mahasiswa memahami materi dan menjalankan praktikum di Laboratorium Informatika, sekaligus mendampingi mereka saat mengerjakan tugas praktikum.",
+      desc: "Mengampu praktikum sebagai Penanggung Jawab (PJ) bagi mahasiswa tingkat 1–4 program studi Informatika, Teknik Elektro, dan Agroteknologi, termasuk menyusun materi ajar, soal ACT, LA, dan ujian, serta mengelola nilai. Sebagai asisten, saya mendampingi PJ di kelas dan membantu praktikan mengatasi kendala pemrograman.",
       tags: ["Asisten Lab", "Praktikum", "Mentoring"],
       gallery: "asisten-lab"
     },
@@ -197,6 +361,36 @@ const PORTFOLIO = {
       tags: ["Komunitas", "Ekonomi & Fiskal", "Kemenkeu"],
       gallery: "komunita",
       cert: "komunita-kickoff"
+    },
+    {
+      period: "Okt 2026",
+      title: "General Manager · ARMOR",
+      org: "KOMPRES 16 · Laboratorium Informatika Universitas Gunadarma",
+      icon: "trophy",
+      desc: "Memimpin tim 4 orang membangun ARMOR, AI Safety Gateway multimodal pencegah penyalahgunaan wajah dan suara oleh AI generatif, sekaligus mengembangkan Face AI dan front end. Meraih Juara 3 kategori AI Innovation.",
+      tags: ["Computer Vision", "Kepemimpinan", "Juara 3"],
+      link: "#/project/armor",
+      cert: "lomba-kompres-16"
+    },
+    {
+      period: "Okt 2026",
+      title: "Pengembang Front End & UI/UX · CekGuard Edu",
+      org: "USB 2026 · Software Development",
+      icon: "code",
+      desc: "Membangun antarmuka CekGuard Edu (pemeriksa komentar dan pesan, CekLink, tautan YouTube, transkrip telepon, modul, dan kuis), mengintegrasikan AI Tutor berbasis Claude, dan menerapkan aksesibilitas WCAG 2.2 AA.",
+      tags: ["Front End", "Three.js", "Aksesibilitas"],
+      link: "#/project/cekguard-edu",
+      cert: "lomba-usb-2026"
+    },
+    {
+      period: "Okt 2026",
+      title: "CEO (Product & Business) · JejakPangan",
+      org: "UG-GBIC Festival 2026 · UGPreneurs",
+      icon: "cpu",
+      desc: "Memimpin tim Jaga Piring merancang sistem paspor digital keamanan pangan berbasis IoT, ikut merancang node sensor ESP32 lewat simulasi Wokwi, serta menyusun model bisnis dan pitching. Meraih Harapan 2.",
+      tags: ["IoT", "ESP32", "Bisnis Digital", "Harapan 2"],
+      link: "#/project/jejakpangan",
+      cert: "lomba-ugbic-2026"
     }
   ],
 
@@ -218,14 +412,14 @@ const PORTFOLIO = {
     {
       key: "aslab", short: "Asisten Lab", icon: "terminal",
       name: "Laboratorium Informatika",
-      role: "Asisten Laboratorium Informatika", place: "Universitas Gunadarma", period: "2026 – Sekarang",
-      desc: "Dipercaya menjadi Asisten Laboratorium Informatika. Saya mendampingi mahasiswa saat praktikum, membantu mereka memahami materi, dan menemani mereka mengerjakan tugas praktikum.",
-      facts: ["Peran aktif", "Mendampingi praktikum", "Mentoring mahasiswa"],
+      role: "Asisten Laboratorium Informatika", place: "Universitas Gunadarma", period: "Okt 2026 – Sekarang",
+      desc: "Dipercaya menjadi Asisten Laboratorium Informatika dengan dua peran: Penanggung Jawab (PJ) yang mengampu praktikum, dan asisten yang mendampingi PJ di kelas.",
+      facts: ["Penanggung Jawab praktikum", "Tingkat 1–4", "Informatika, Elektro, Agroteknologi"],
       gallery: "asisten-lab",
       activities: [
-        { title: "Asisten Laboratorium Informatika", role: "Asisten", period: "2026 – Sekarang", place: "Laboratorium Informatika, Universitas Gunadarma",
+        { title: "Asisten Laboratorium Informatika", role: "Penanggung Jawab & Asisten Praktikum", period: "Okt 2026 – Sekarang", place: "Laboratorium Informatika, Universitas Gunadarma",
           desc: "Menjadi bagian dari tim asisten Laboratorium Informatika 2026.",
-          points: ["Mendampingi mahasiswa selama praktikum berlangsung", "Membantu mahasiswa memahami materi praktikum", "Menemani mahasiswa saat mengerjakan tugas praktikum"],
+          points: ["Mengampu praktikum sebagai Penanggung Jawab (PJ) bagi mahasiswa tingkat 1–4 program studi Informatika, Teknik Elektro, dan Agroteknologi", "Menyusun materi ajar serta soal ACT, LA, dan ujian", "Merekap dan menginput nilai praktikan", "Sebagai asisten, mendampingi PJ di kelas dan membantu praktikan mengatasi kendala pemrograman", "Menilai ACT dan LA"],
           gallery: "asisten-lab" }
       ]
     },
@@ -315,6 +509,24 @@ const PORTFOLIO = {
   /* ---------- PRESTASI / LOMBA ---------- */
   awards: [
     {
+      title: "Juara 3 Kategori AI Innovation",
+      badge: "Juara 3",
+      event: "KOMPRES 16 · Okt 2026",
+      org: "Laboratorium Informatika Universitas Gunadarma",
+      icon: "trophy",
+      desc: "Bersama tim ARMOR, meraih Juara 3 Kompetisi Kreativitas Pembuatan Software (KOMPRES 16) lewat AI Safety Gateway untuk melindungi wajah dan suara dari penyalahgunaan AI generatif. Saya menjadi General Manager tim.",
+      cert: "lomba-kompres-16"
+    },
+    {
+      title: "Harapan 2 Produk Teknologi dan Bisnis Digital",
+      badge: "Harapan 2",
+      event: "UG-GBIC Festival 2026 · 10 Okt 2026",
+      org: "UGPreneurs Universitas Gunadarma",
+      icon: "trophy",
+      desc: "Bersama Tim Jaga Piring, meraih Harapan 2 lewat JejakPangan, sistem paspor digital dan transparansi keamanan pangan berbasis IoT. Saya berperan sebagai CEO (Product & Business).",
+      cert: "lomba-ugbic-2026"
+    },
+    {
       title: "Finalis Programming Competition",
       event: "CodeFest 4.0 · 2025/2026",
       org: "Gunadarma I/O",
@@ -345,6 +557,12 @@ const PORTFOLIO = {
       desc: "Apresiasi sebagai Koordinator Lapangan Competitive Programming Developer Launching 2026 di Kampus J6 Universitas Gunadarma." },
     { id: "lomba-codefest-4", cat: "lomba", title: "Finalis · Programming Competition", local: "CodeFest 4.0 – 2025/2026", issuer: "Gunadarma I/O", date: "2025/2026", topic: "CodeFest 4.0",
       desc: "Sertifikat finalis kompetisi pemrograman CodeFest 4.0." },
+    { id: "lomba-kompres-16", cat: "lomba", title: "Juara 3 · AI Innovation", local: "KOMPRES 16", issuer: "Program Studi Informatika & Laboratorium Informatika Universitas Gunadarma", date: "13 Okt 2026", topic: "KOMPRES 16",
+      desc: "Juara 3 kategori AI Innovation, Kompetisi Kreativitas Pembuatan Software (KOMPRES 16), dengan proyek ARMOR." },
+    { id: "lomba-ugbic-2026", cat: "lomba", title: "Harapan 2 · Produk Teknologi dan Bisnis Digital", local: "UG-GBIC Festival 2026", issuer: "UGPreneurs Universitas Gunadarma", date: "10 Okt 2026", no: "015/SRT/HRP/UGP-GBIC/X/2026", topic: "UG-GBIC 2026",
+      desc: "Sertifikat penghargaan Tim Jaga Piring dengan ide bisnis JejakPangan. NPM anggota tim lain disamarkan." },
+    { id: "lomba-usb-2026", cat: "lomba", title: "Peserta · Pengembangan Perangkat Lunak", local: "USB 2026", issuer: "Fakultas Ilmu Komputer & Teknologi Informasi Universitas Gunadarma", date: "2026", topic: "USB 2026",
+      desc: "Peserta kategori lomba Pengembangan Perangkat Lunak USB 2026 bertema \"Ekosistem Digital Cerdas untuk Masa Depan Indonesia yang Inklusif dan Berkelanjutan\", dengan proyek CekGuard Edu." },
     { id: "seminar-lsp-gunadarma", cat: "seminar", title: "Seminar SDM Kompeten di Era Industri 4.0", local: "Sertifikat Kehadiran Peserta", issuer: "Lembaga Sertifikasi Profesi Universitas Gunadarma", date: "26 Sep 2024", topic: "Industri 4.0",
       desc: "Peserta seminar \"Membangun SDM Kompeten Berdaya Saing Tinggi di Era Industri 4.0\"." },
     { id: "komunita-kickoff", cat: "komunitas", title: "Kick-Off Komunita Economic Championship 2026", local: "Sertifikat Penghargaan · Peserta", issuer: "Kementerian Keuangan RI", date: "24 Sep 2026", no: "SERT-1200/IX/2026", topic: "Komunita",
@@ -365,12 +583,16 @@ const PORTFOLIO = {
     { title: "HIMTICUP", org: "HIMTI Universitas Gunadarma", role: "Divisi Perlengkapan", cat: "Kepanitiaan", period: "Periode 2025/2026", sort: "2025-10", gallery: "himticup" },
     { title: "CodeFest 4.0 · Programming Competition", org: "Gunadarma I/O", role: "Finalis", cat: "Lomba", period: "2025/2026", sort: "2025-10", cert: "lomba-codefest-4" },
     { title: "Inspection Controlling 2025", org: "HIMTI Universitas Gunadarma", role: "Pengajar Python", cat: "Kepanitiaan", period: "Des 2025", sort: "2025-12", gallery: "inspection-controlling" },
-    { title: "Asisten Laboratorium Informatika", org: "Laboratorium Informatika, Universitas Gunadarma", role: "Asisten", cat: "Organisasi", period: "2026 – Sekarang", sort: "2026-01", gallery: "asisten-lab" },
+    { title: "Asisten Laboratorium Informatika", org: "Laboratorium Informatika, Universitas Gunadarma", role: "Penanggung Jawab & Asisten", cat: "Organisasi", period: "Okt 2026 – Sekarang", sort: "2026-10", gallery: "asisten-lab" },
     { title: "Prediksi Kesehatan Reproduksi Wanita (NLP)", org: "Tax Center 2026", role: "Pengembang NLP", cat: "Project", period: "Apr – Agu 2026", sort: "2026-04", project: "nlp-kesehatan-reproduksi" },
     { title: "DevLaunch 2026 · EduCamp", org: "HIMTI Universitas Gunadarma", role: "Koordinator Lapangan", cat: "Kepanitiaan", period: "18 – 26 Mei 2026", sort: "2026-05", cert: "kepanitiaan-devlaunch-educamp", gallery: "educamp" },
     { title: "DevLaunch 2026 · Competitive Programming", org: "HIMTI Universitas Gunadarma", role: "Koordinator Lapangan", cat: "Kepanitiaan", period: "4 Jul 2026", sort: "2026-07", cert: "kepanitiaan-devlaunch-cp", gallery: "devlaunch-cp" },
     { title: "Anggota Komunita (#UangKita)", org: "Kementerian Keuangan RI", role: "Anggota", cat: "Komunitas", period: "2026", sort: "2026-09" },
-    { title: "Kick-Off Komunita Economic Championship 2026", org: "Kementerian Keuangan RI · LMAN", role: "Peserta", cat: "Komunitas", period: "24 Sep 2026", sort: "2026-09", cert: "komunita-kickoff", gallery: "komunita" }
+    { title: "Kick-Off Komunita Economic Championship 2026", org: "Kementerian Keuangan RI · LMAN", role: "Peserta", cat: "Komunitas", period: "24 Sep 2026", sort: "2026-09", cert: "komunita-kickoff", gallery: "komunita" },
+    { title: "Robot Line Follower", org: "Proyek SMA", role: "Perakit & pemrogram", cat: "Project", period: "2024", sort: "2024-01", project: "robot-line-follower" },
+    { title: "ARMOR · KOMPRES 16", org: "Laboratorium Informatika Universitas Gunadarma", role: "General Manager · Juara 3", cat: "Lomba", period: "Okt 2026", sort: "2026-10", cert: "lomba-kompres-16", project: "armor" },
+    { title: "CekGuard Edu · USB 2026", org: "FIKTI Universitas Gunadarma", role: "Pengembang Front End & UI/UX", cat: "Lomba", period: "Okt 2026", sort: "2026-10", cert: "lomba-usb-2026", project: "cekguard-edu" },
+    { title: "JejakPangan · UG-GBIC Festival 2026", org: "UGPreneurs Universitas Gunadarma", role: "CEO · Harapan 2", cat: "Lomba", period: "10 Okt 2026", sort: "2026-10", cert: "lomba-ugbic-2026", project: "jejakpangan" }
   ],
 
   /* ---------- FRAME (iframe) ---------- */

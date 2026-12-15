@@ -270,7 +270,7 @@
       for (const [k, re] of INTENTS) if (re.test(s)) return k === "nlp" && /\b(projects?|proyek)\b/.test(s) && !/nlp|kesehatan|reproduksi/.test(s) ? "projects" : k;
       return "unknown";
     }
-    const nlp = D.projects[0];
+    const nlp = D.projects.find((p) => p.slug === "nlp-kesehatan-reproduksi") || D.projects[0];
     const SOFT = D.skillCategories[D.skillCategories.length - 1];
     const photoCount = () => Object.values(D.gallery).reduce((n, g) => n + g.photos.length, 0);
     const isTeacher = (c) => /Pengajar|Instructor/.test(c.role);
@@ -291,7 +291,7 @@
       devlaunch: () => `Di **DevLaunch 2026** (Developer Launching, HIMTI) Raihan menjadi **Koordinator Lapangan** untuk dua rangkaian acara:\n${D.committees.filter((c) => /DevLaunch/.test(c.event)).map((c) => `- **${c.event.replace("DevLaunch 2026 · ", "")}** (${c.period}, ${c.place}): ${c.desc}`).join("\n")}\n\nKeduanya punya sertifikat kepanitiaan. Dokumentasinya bisa dilihat dengan klik kartu HIMTI di bagian [Organisasi](#organization).`,
       teach: () => `Pengalaman mengajar Raihan:\n${D.committees.filter(isTeacher).map((c) => `- **${c.event}** (${c.period}) sebagai ${c.role}: ${c.desc}`).join("\n")}\n- **Asisten Laboratorium Informatika** (2026 – sekarang): mendampingi mahasiswa saat praktikum.`,
       committee: () => `Kepanitiaan yang pernah Raihan jalani di HIMTI:\n${D.committees.map((c) => `- **${c.event}**: ${c.role} (${c.period})`).join("\n")}\n\nKlik kartu HIMTI di bagian [Organisasi](#organization) untuk melihat dokumentasi tiap kegiatan.`,
-      award: () => { const a = D.awards[0]; return `Raihan adalah **${a.title}** di **${a.event}** yang diselenggarakan ${a.org}. ${a.desc}\n\nSertifikatnya bisa dilihat di bagian [Prestasi](#awards).`; },
+      award: () => `Prestasi Raihan:\n${D.awards.map((a) => `- **${a.title}** di **${a.event}** (${a.org})`).join("\n")}\n\nSertifikatnya bisa dilihat di bagian [Prestasi](#awards).`,
       komunita: () => { const e = D.experience.find((x) => /Komunita/.test(x.org)); return `Raihan adalah anggota **Komunita** (Komunitas #UangKita) dari Kementerian Keuangan RI. ${e.desc}`; },
       gallery: () => `Ada **${photoCount()} foto dokumentasi** dari kegiatan organisasi, kepanitiaan, asisten lab, dan Komunita. Klik kartu HIMTI, Asisten Lab, atau Komunita di bagian [Organisasi](#organization) untuk melihatnya.`,
       lab: () => `Saat ini Raihan sudah menjadi **Asisten Laboratorium Informatika**. Bekal yang membuatnya cocok di peran ini:\n- IPK sementara **3.94/4.00**\n- Menguasai **Python** dan sudah menerapkannya di proyek NLP\n- Pernah **mengajar Python** dan mengevaluasi pemahaman peserta\n- Terbiasa berkoordinasi lewat Divisi Akademik dan DevLaunch 2026\n- Komunikatif, bertanggung jawab, dan mau terus belajar`,
@@ -320,7 +320,7 @@
       devlaunch: () => `At **DevLaunch 2026** (Developer Launching, HIMTI) Raihan was the **Field Coordinator** for two events:\n${D.committees.filter((c) => /DevLaunch/.test(c.event)).map((c) => `- **${c.event.replace("DevLaunch 2026 · ", "")}** (${c.period}, ${c.place}): ${c.desc}`).join("\n")}\n\nBoth come with committee certificates. Click the HIMTI card in the [Organization](#organization) section to see the photos.`,
       teach: () => `Raihan's teaching experience:\n${D.committees.filter(isTeacher).map((c) => `- **${c.event}** (${c.period}) as ${c.role}: ${c.desc}`).join("\n")}\n- **Informatics Lab Assistant** (2026 – present): supporting students during practicum sessions.`,
       committee: () => `Committees Raihan has served on at HIMTI:\n${D.committees.map((c) => `- **${c.event}**: ${c.role} (${c.period})`).join("\n")}\n\nClick the HIMTI card in the [Organization](#organization) section to see photos of each event.`,
-      award: () => { const a = D.awards[0]; return `Raihan is a **${a.title}** at **${a.event}**, organised by ${a.org}. ${a.desc}\n\nThe certificate is in the [Awards](#awards) section.`; },
+      award: () => `Raihan's achievements:\n${D.awards.map((a) => `- **${a.title}** at **${a.event}** (${a.org})`).join("\n")}\n\nThe certificates are in the [Awards](#awards) section.`,
       komunita: () => { const e = D.experience.find((x) => /Komunita/.test(x.org)); return `Raihan is a member of **Komunita** (the #UangKita Community) run by the Ministry of Finance of Indonesia. ${e.desc}`; },
       gallery: () => `There are **${photoCount()} documentation photos** from organization, committee, lab assistant, and Komunita activities. Click the HIMTI, Lab Assistant, or Komunita card in the [Organization](#organization) section to see them.`,
       lab: () => `Raihan is currently an **Informatics Lab Assistant**. What makes him a good fit for the role:\n- Current GPA of **3.94/4.00**\n- Strong in **Python** and has applied it in an NLP project\n- Has **taught Python** and evaluated participants' understanding\n- Used to coordinating through the Academic Division and DevLaunch 2026\n- Communicative, responsible, and always eager to learn`,

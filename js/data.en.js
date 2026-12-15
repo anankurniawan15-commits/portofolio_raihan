@@ -8,20 +8,20 @@ const PORTFOLIO_EN = {
   profile: {
     role: "Informatics Student",
     position: "Informatics Lab Assistant",
-    roles: ["Python Developer", "NLP Enthusiast", "Informatics Lab Assistant", "Data Science Learner"],
+    roles: ["AI & Computer Vision Developer", "Front End Developer", "Informatics Lab Assistant", "IoT & Robotics Enthusiast"],
     university: "Gunadarma University",
     location: "Depok, West Java",
     tagline:
-      "Informatics student at Gunadarma University and Informatics Lab Assistant focused on Python, data science, and Natural Language Processing. I enjoy turning raw data into useful models, and I love sharing knowledge through teaching.",
+      "Informatics student at Gunadarma University and Informatics Lab Assistant focused on Python, artificial intelligence, computer vision, and IoT. I enjoy turning ideas into systems people can use, and I love sharing knowledge through teaching.",
     about: [
       "I am an active Informatics student at Gunadarma University with a strong interest in programming and information technology. Python is my main language, especially for data processing, machine learning, and NLP.",
-      "Outside class, I am active in the Academic Division of the Informatics Engineering Student Association and have served on five event committees, from field coordinator at DevLaunch 2026 to Python instructor at Inspection Controlling. I am also a CodeFest 4.0 Programming Competition finalist, a member of the Ministry of Finance's Komunita, and now an Informatics Lab Assistant."
+      "Outside class, I am active in the Academic Division of the Informatics Engineering Student Association and have served on five event committees, from field coordinator at DevLaunch 2026 to Python instructor at Inspection Controlling. In competitions, I won 3rd place in AI Innovation at KOMPRES 16 with ARMOR, received Honourable Mention 2 at UG-GBIC Festival 2026 with JejakPangan, and was a CodeFest 4.0 finalist. I now serve as an Informatics Lab Assistant and am deepening my robotics skills with the UG-VORTEX team."
     ],
     stats: [
       { label: "Current GPA" },
       { label: "Committees" },
       { label: "Certificates" },
-      { label: "Competition finalist" }
+      { label: "Competition awards" }
     ]
   },
 
@@ -35,10 +35,12 @@ const PORTFOLIO_EN = {
     { label: "Artificial Intelligence" },
     { label: "Python Programming" },
     { label: "Teaching & Mentoring" },
-    { label: "Computer Networking" }
+    { label: "Computer Networking" },
+    { label: "Computer Vision" },
+    { label: "IoT & Robotics" }
   ],
 
-  skillCategories: ["Programming", "Data & AI", "Tools", "Networking", "Soft Skills"],
+  skillCategories: ["Programming", "Data & AI", "Tools", "Networking", "Soft Skills", "Web", "IoT & Robotics"],
   skills: [
     { name: "Python", cat: "Programming" },
     { name: "Natural Language Processing", cat: "Data & AI" },
@@ -54,10 +56,152 @@ const PORTFOLIO_EN = {
     { name: "Teaching & Mentoring", cat: "Soft Skills" },
     { name: "Problem Solving", cat: "Soft Skills" },
     { name: "Time Management", cat: "Soft Skills" },
-    { name: "Adaptability", cat: "Soft Skills" }
+    { name: "Adaptability", cat: "Soft Skills" },
+    { name: "Computer Vision (InsightFace)", cat: "Data & AI" },
+    { name: "HTML & CSS", cat: "Web" },
+    { name: "JavaScript", cat: "Web" },
+    { name: "Three.js", cat: "Web" },
+    { name: "Web Accessibility (WCAG)", cat: "Web" },
+    { name: "ESP32 & Sensors", cat: "IoT & Robotics" },
+    { name: "Wokwi Simulation", cat: "IoT & Robotics" },
+    { name: "Line Follower Robot", cat: "IoT & Robotics" },
+    { name: "Team Leadership", cat: "Soft Skills" }
   ],
 
   projects: {
+    armor: {
+      category: "AI & Computer Vision",
+      context: "KOMPRES 16 · 3rd Place, AI Innovation",
+      period: "Oct 2026",
+      summary:
+        "A multimodal AI Safety Gateway that checks requests to generative AI services before any content is created, to prevent misuse of a person's face and voice.",
+      overview:
+        "ARMOR (AI-Aware Identity Protection) is a multimodal AI Safety Gateway that protects faces and voices from generative AI misuse. This 4-person team project won 3rd place in the AI Innovation category at KOMPRES 16, Gunadarma University. I was the General Manager and also developed the AI computer vision system and the front end.",
+      problem:
+        "Generative AI lets anyone create realistic photos, videos, and voices of other people without consent, such as deepfake videos of officials used for scams. Existing solutions usually act only after the content has been created and spread.",
+      solution:
+        "ARMOR sits in front of generative AI services. Every image, video, or audio request is checked by five AI components (Face AI, Voice AI, Text Identity Matcher, Intent AI, and Risk AI), and a deterministic policy engine then decides ALLOW, REVIEW, or DENY, with reasons and suggestions.",
+      features: [
+        "Face AI for images and video: SCRFD detection and ArcFace embeddings (InsightFace), matched with cosine similarity",
+        "Two layers of protection: general protection for everyone and personal protection through Identity Lock",
+        "Consent inbox, trusted circle, and guardian mode for identity owners",
+        "An auditable policy engine that explains every decision (ARMOR Explain)",
+        "Output Guard and ARMOR Shield to label approved content",
+        "Opt-in biometric database in line with Indonesia's Personal Data Protection Law"
+      ],
+      process: [
+        "Defining the problem and leading task allocation as General Manager",
+        "Early face recognition experiments with a public dataset",
+        "Redesigning the system as an opt-in registry with the same enrollment and inference pipeline",
+        "Building the Face AI and the front end",
+        "Functional and security testing, and writing the proposal"
+      ],
+      challenges: [
+        "Low real-world accuracy because gallery preprocessing differed from the inference pipeline",
+        "Balancing identity protection with personal data protection principles",
+        "Coordinating many AI components in a single decision flow"
+      ],
+      result:
+        "Won 3rd place in the AI Innovation category at KOMPRES 16 (October 2026). The backend passed 46 automated pytest tests, including three end-to-end ALLOW, REVIEW, and DENY scenarios."
+    },
+    "cekguard-edu": {
+      category: "Web App & Education",
+      period: "Oct 2026",
+      summary:
+        "A smart and inclusive digital safety learning ecosystem. Students check suspicious comments, messages, links, YouTube videos, or phone call transcripts, then learn from that case.",
+      overview:
+        "CekGuard Edu is a web app for high school and university students, built by team Colokan (3 people) for the USB 2026 Software Development competition. Every check follows four steps: Detect, Explain, Learn, Act. I was the front end and UI/UX developer.",
+      problem:
+        "Students are exposed to online gambling promotions, phishing, and digital scams every day. Blocking only gives a \"dangerous\" label without an explanation, while digital literacy material is theoretical and not based on content students actually encounter.",
+      solution:
+        "Users paste the content they found. The system highlights risky indicators directly in the text, explains why at three language levels, turns the case into a practice question, and suggests safe actions and official reporting channels.",
+      features: [
+        "Comment and message checker (online gambling and scams) with normalisation of disguised text",
+        "CekLink: a URL checker that never opens the link",
+        "YouTube link and phone call transcript checkers",
+        "Explanations at three language levels that can be read aloud",
+        "Modules, quizzes from users' own cases, and an AI Tutor with an offline mode",
+        "Teacher and institution dashboards, plus a full set of accessibility features"
+      ],
+      process: [
+        "Creating a 13-panel interface mockup",
+        "Building the multi-screen interface with plain HTML, CSS, and JavaScript",
+        "Adding 3D graphics (Three.js) plus sound and text-to-speech (Web Audio and Web Speech API)",
+        "Integrating a Claude-based AI Tutor with a local answer bank for offline mode",
+        "Accessibility audits with axe-core and black-box testing with Playwright"
+      ],
+      challenges: [
+        "Meeting WCAG contrast ratios without sacrificing the visual design",
+        "Keeping the AI Tutor working without an AI connection",
+        "Keeping the interface comfortable on 360 px phone screens"
+      ],
+      result:
+        "The interface passed automated WCAG 2.2 AA audits with zero violations on 7 pages, and 25 of 25 black-box test scenarios passed. The URL checker was right on 28 of 30 samples, with no official site wrongly flagged."
+    },
+    jejakpangan: {
+      category: "IoT & Digital Business",
+      context: "UG-GBIC Festival 2026 · Honourable Mention 2",
+      period: "Oct 2026",
+      summary:
+        "An IoT-based digital passport and food safety transparency system to prevent food poisoning in mass food production kitchens such as caterers.",
+      overview:
+        "JejakPangan is a business idea by team Jaga Piring (4 people) for UG-GBIC Festival 2026 in the Technology Products and Digital Business category, where it received Honourable Mention 2. I was the CEO (Product & Business) and helped design the sensor node. This project is what brought me back to robotics.",
+      problem:
+        "Mass food poisoning keeps happening. In catering kitchens, temperatures and times are still logged by hand, risks after cooking are not monitored, and the source of a problem is hard to trace when an incident occurs.",
+      solution:
+        "Every ingredient batch gets a QR-based digital passport that records its history at five control points. Sensor nodes automatically record temperature, humidity, and chiller door status, and a risk engine turns temperature and time exposure into a Safe, Caution, or Hold status.",
+      features: [
+        "QR food passport per batch, from receiving ingredients until the client receives the food",
+        "ESP32 sensor nodes with DS18B20, SHT31, and a reed switch",
+        "A risk engine based on HACCP principles with Safe, Caution, and Hold statuses",
+        "A cook-to-consumption timer that involves the receiving client",
+        "A consumer transparency page accessed by scanning a QR code"
+      ],
+      process: [
+        "Researching food poisoning cases and the needs of catering kitchens",
+        "Designing a three-layer architecture: devices, cloud, and transparency",
+        "Designing the ESP32 sensor node and simulating the circuit in Wokwi",
+        "Building the business model, financial analysis, and validation plan with caterers",
+        "Pitching at UG-GBIC Festival 2026"
+      ],
+      challenges: [
+        "The physical build was not ready to demo, so the circuit was proven through a Wokwi simulation",
+        "Keeping kitchen staff workload light (only 3 scans per batch)",
+        "Setting a price that is affordable yet still profitable"
+      ],
+      result:
+        "Received Honourable Mention 2 in the Technology Products and Digital Business category at UG-GBIC Festival 2026 (10 October 2026)."
+    },
+    "robot-line-follower": {
+      category: "Robotics",
+      title: "Line Follower Robot",
+      context: "High school robotics project (grade 12)",
+      summary:
+        "A robot that follows a line on a track. I handled every stage, from assembly and programming to testing.",
+      tags: ["Robotics", "Line Sensor", "Microcontroller", "DC Motor"],
+      overview:
+        "My first robotics project in grade 12 of high school, which I also took to a line follower competition. This experience is what first got me interested in robotics.",
+      problem:
+        "The robot has to read the line on the track and steer its own motors to stay on course, including through corners.",
+      solution:
+        "Reading the line position with sensors under the robot, then adjusting the speed of the left and right motors based on those readings.",
+      features: [
+        "Reading the line position with sensors",
+        "Adjusting left and right motor speeds to turn",
+        "Tested directly on the competition track"
+      ],
+      process: [
+        "Assembling the robot body, sensors, and motors",
+        "Programming the logic that reads the sensors and drives the motors",
+        "Testing and tuning the robot on the track"
+      ],
+      challenges: [
+        "Keeping the robot on the line through sharp corners",
+        "Balancing speed and stability"
+      ],
+      result:
+        "Hands-on experience building a robot from scratch, which I now bring to the UG-VORTEX robotics team."
+    },
     "nlp-kesehatan-reproduksi": {
       title: "Women's Reproductive Health Prediction",
       period: "Apr – Aug 2026",
@@ -135,13 +279,22 @@ const PORTFOLIO_EN = {
     { period: "Apr – Aug 2026", title: "NLP Project Developer",
       desc: "Developed an NLP model for predictions related to women's reproductive health, including data preprocessing and applying machine learning.",
       tags: ["NLP", "Machine Learning", "Python"] },
-    { period: "2026 – Present", title: "Informatics Lab Assistant", org: "Gunadarma University",
-      desc: "Helping students understand the material and run their practicum sessions in the Informatics Laboratory, and guiding them while they work on lab assignments.",
-      tags: ["Lab Assistant", "Practicum", "Mentoring"] },
+    { period: "Oct 2026 – Present", title: "Informatics Lab Assistant", org: "Gunadarma University",
+      desc: "Leading practicum sessions as Person in Charge (PJ) for year 1–4 students in Informatics, Electrical Engineering, and Agrotechnology, including preparing teaching materials, ACT, LA, and exam questions, and managing grades. As an assistant, I support the PJ in class and help students fix programming problems.",
+      tags: ["Lab Assistant", "Practicum", "Teaching"] },
     { title: "Komunita Member & Economic Championship Kick-Off Participant",
       org: "Komunita (#UangKita Community) · Ministry of Finance of Indonesia",
       desc: "Attended the Komunita Economic Championship 2026 Kick-Off themed \"The Future Asset Manager: Enlightening & Optimizing Asset to Empower Fiscal\" at the headquarters of the State Asset Management Agency (LMAN) on 24 September 2026.",
-      tags: ["Community", "Economics & Fiscal", "Ministry of Finance"] }
+      tags: ["Community", "Economics & Fiscal", "Ministry of Finance"] },
+    { title: "General Manager · ARMOR", org: "KOMPRES 16 · Informatics Laboratory, Gunadarma University",
+      desc: "Led a 4-person team building ARMOR, a multimodal AI Safety Gateway that prevents misuse of faces and voices by generative AI, while developing the Face AI and the front end. Won 3rd place in AI Innovation.",
+      tags: ["Computer Vision", "Leadership", "3rd Place"] },
+    { title: "Front End & UI/UX Developer · CekGuard Edu",
+      desc: "Built the CekGuard Edu interface (comment and message checker, CekLink, YouTube links, phone transcripts, modules, and quizzes), integrated a Claude-based AI Tutor, and applied WCAG 2.2 AA accessibility.",
+      tags: ["Front End", "Three.js", "Accessibility"] },
+    { title: "CEO (Product & Business) · JejakPangan",
+      desc: "Led team Jaga Piring in designing an IoT-based digital food safety passport, helped design the ESP32 sensor node through a Wokwi simulation, and handled the business model and pitching. Received Honourable Mention 2.",
+      tags: ["IoT", "ESP32", "Digital Business", "Honourable Mention 2"] }
   ],
 
   organizations: {
@@ -158,13 +311,13 @@ const PORTFOLIO_EN = {
     aslab: {
       short: "Lab Assistant",
       name: "Informatics Laboratory",
-      role: "Informatics Lab Assistant", place: "Gunadarma University", period: "2026 – Present",
-      desc: "Trusted to serve as an Informatics Lab Assistant. I accompany students during practicum sessions, help them understand the material, and support them while they work on lab assignments.",
-      facts: ["Active role", "Practicum support", "Student mentoring"],
+      role: "Informatics Lab Assistant", place: "Gunadarma University", period: "Oct 2026 – Present",
+      desc: "Trusted to serve as an Informatics Lab Assistant with two roles: Person in Charge (PJ) who leads practicum sessions, and assistant who supports the PJ in class.",
+      facts: ["Practicum Person in Charge", "Years 1–4", "Informatics, Electrical, Agrotechnology"],
       activities: [
-        { title: "Informatics Lab Assistant", role: "Assistant", period: "2026 – Present", place: "Informatics Laboratory, Gunadarma University",
+        { title: "Informatics Lab Assistant", role: "Person in Charge & Practicum Assistant", period: "Oct 2026 – Present", place: "Informatics Laboratory, Gunadarma University",
           desc: "Part of the 2026 Informatics Laboratory assistant team.",
-          points: ["Accompanying students throughout practicum sessions", "Helping students understand the practicum material", "Supporting students while they work on lab assignments"] }
+          points: ["Leading practicum sessions as Person in Charge (PJ) for year 1–4 students in Informatics, Electrical Engineering, and Agrotechnology", "Preparing teaching materials as well as ACT, LA, and exam questions", "Compiling and entering students' grades", "As an assistant, supporting the PJ in class and helping students fix programming problems", "Grading ACT and LA"] }
       ]
     },
     komunita: {
@@ -211,6 +364,10 @@ const PORTFOLIO_EN = {
   ],
 
   awards: [
+    { title: "3rd Place, AI Innovation Category", badge: "3rd Place", event: "KOMPRES 16 · Oct 2026", org: "Informatics Laboratory, Gunadarma University",
+      desc: "With team ARMOR, won 3rd place at the Software Creativity Competition (KOMPRES 16) with an AI Safety Gateway that protects faces and voices from generative AI misuse. I was the team's General Manager." },
+    { title: "Honourable Mention 2, Technology Products and Digital Business", badge: "Honourable Mention 2", event: "UG-GBIC Festival 2026 · 10 Oct 2026", org: "UGPreneurs, Gunadarma University",
+      desc: "With team Jaga Piring, received Honourable Mention 2 for JejakPangan, an IoT-based digital passport and food safety transparency system. I was the CEO (Product & Business)." },
     { title: "Programming Competition Finalist",
       desc: "Reached the final round of the CodeFest 4.0 programming competition organised by Gunadarma I/O, competing to solve algorithm and programming problems." }
   ],
@@ -234,6 +391,12 @@ const PORTFOLIO_EN = {
     "kepanitiaan-devlaunch-cp": { title: "Competitive Programming Field Coordinator", local: "Certificate of Appreciation", issuer: "HIMTI Gunadarma University",
       desc: "Appreciation as Field Coordinator of the Developer Launching 2026 Competitive Programming event at Campus J6, Gunadarma University." },
     "lomba-codefest-4": { title: "Finalist · Programming Competition", desc: "Finalist certificate of the CodeFest 4.0 programming competition." },
+    "lomba-kompres-16": { title: "3rd Place · AI Innovation", issuer: "Informatics Study Program & Informatics Laboratory, Gunadarma University", date: "13 Oct 2026",
+      desc: "3rd place in the AI Innovation category of the Software Creativity Competition (KOMPRES 16), with the ARMOR project." },
+    "lomba-ugbic-2026": { title: "Honourable Mention 2 · Technology Products and Digital Business", issuer: "UGPreneurs, Gunadarma University", date: "10 Oct 2026",
+      desc: "Award certificate for team Jaga Piring with the JejakPangan business idea. Other team members' student IDs are blurred." },
+    "lomba-usb-2026": { title: "Participant · Software Development", issuer: "Faculty of Computer Science & Information Technology, Gunadarma University",
+      desc: "Participant in the Software Development category of USB 2026, themed \"A Smart Digital Ecosystem for an Inclusive and Sustainable Future Indonesia\", with the CekGuard Edu project." },
     "seminar-lsp-gunadarma": { title: "Competent Human Resources in the Industry 4.0 Era Seminar", local: "Certificate of Attendance", issuer: "Professional Certification Agency, Gunadarma University", topic: "Industry 4.0",
       desc: "Participant of the seminar \"Building Competent, Highly Competitive Human Resources in the Industry 4.0 Era\"." },
     "komunita-kickoff": { local: "Certificate of Appreciation · Participant", issuer: "Ministry of Finance of Indonesia",
@@ -251,12 +414,16 @@ const PORTFOLIO_EN = {
     { org: "HIMTI Gunadarma University", role: "Equipment Division", period: "2025/2026 Term" },
     { role: "Finalist" },
     { org: "HIMTI Gunadarma University", role: "Python Instructor", period: "Dec 2025" },
-    { title: "Informatics Lab Assistant", org: "Informatics Laboratory, Gunadarma University", role: "Assistant", period: "2026 – Present" },
+    { title: "Informatics Lab Assistant", org: "Informatics Laboratory, Gunadarma University", role: "Person in Charge & Assistant", period: "Oct 2026 – Present" },
     { title: "Women's Reproductive Health Prediction (NLP)", role: "NLP Developer", period: "Apr – Aug 2026" },
     { org: "HIMTI Gunadarma University", role: "Field Coordinator", period: "18 – 26 May 2026" },
     { org: "HIMTI Gunadarma University", role: "Field Coordinator", period: "4 July 2026" },
     { title: "Komunita Member (#UangKita)", org: "Ministry of Finance of Indonesia", role: "Member" },
-    { org: "Ministry of Finance of Indonesia · LMAN", role: "Participant" }
+    { org: "Ministry of Finance of Indonesia · LMAN", role: "Participant" },
+    { title: "Line Follower Robot", org: "High school project", role: "Builder & programmer" },
+    { org: "Informatics Laboratory, Gunadarma University", role: "General Manager · 3rd Place", period: "Oct 2026" },
+    { org: "FIKTI, Gunadarma University", role: "Front End & UI/UX Developer", period: "Oct 2026" },
+    { org: "UGPreneurs, Gunadarma University", role: "CEO · Honourable Mention 2", period: "10 Oct 2026" }
   ],
 
   frames: {

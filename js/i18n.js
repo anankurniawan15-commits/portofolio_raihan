@@ -20,7 +20,7 @@
   const DICT = {
     id: {
       "meta.title": "Muhammad Raihan Akbar | Portofolio",
-      "meta.desc": "Portofolio Muhammad Raihan Akbar, mahasiswa Informatika Universitas Gunadarma yang fokus di Python, Data Science, dan NLP.",
+      "meta.desc": "Portofolio Muhammad Raihan Akbar, mahasiswa Informatika Universitas Gunadarma yang fokus di Python, AI & computer vision, front end, dan IoT.",
       "lang.label": "Pilih bahasa", "lang.switched": "Bahasa diganti ke Indonesia",
 
       "nav.aria": "Navigasi utama", "nav.open": "Buka menu", "nav.close": "Tutup menu",
@@ -34,7 +34,7 @@
       "hero.drag": "Tarik kartunya · ketuk 2× untuk membalik",
       "idc.aria": "Kartu identitas Muhammad Raihan Akbar. Bisa ditarik dan diayun.",
       "idc.tag": "ASISTEN LAB", "idc.backTag": "KONTAK", "idc.hi": "Halo!",
-      "idc.text": "Terima kasih sudah mampir. Mau ngobrol soal data, NLP, atau kolaborasi?",
+      "idc.text": "Terima kasih sudah mampir. Mau ngobrol soal AI, IoT, robotika, atau kolaborasi?",
       "idc.flip": "Ketuk 2× untuk membalik", "idc.uni": "UNIVERSITAS<br>GUNADARMA",
 
       "about.eyebrow": "Kenali saya lebih dekat", "about.title": "Tentang Saya",
@@ -45,7 +45,7 @@
       "skills.aria": "Filter kategori keahlian", "skills.all": "Semua",
 
       "projects.eyebrow": "Karya pilihan", "projects.title": "Proyek",
-      "projects.sub": "Proyek yang sudah saya kerjakan, dari model NLP sampai chatbot AI di website ini.",
+      "projects.sub": "Proyek yang sudah saya kerjakan, dari AI computer vision dan aplikasi web sampai IoT dan robot line follower.",
       "projects.view": "Lihat detail", "projects.viewAria": "Lihat detail {title}",
       "projects.soonTitle": "Proyek berikutnya", "projects.soonText": "Sedang dikerjakan. Pantau terus, atau ajak saya berkolaborasi.",
       "detail.back": "Kembali ke Proyek", "detail.code": "Lihat Kode", "detail.ask": "Tanya AI soal proyek ini",
@@ -69,7 +69,7 @@
       "org.coverAria": "Lihat {n} foto {title}", "org.others": "Organisasi lain", "org.sheetAria": "Panel kegiatan organisasi",
 
       "awards.eyebrow": "Pencapaian", "awards.title": "Prestasi & Lomba",
-      "awards.sub": "Kompetisi yang saya ikuti untuk menguji kemampuan pemrograman.",
+      "awards.sub": "Kompetisi yang saya ikuti, dari AI dan pemrograman sampai bisnis digital.",
       "awards.badge": "Finalis", "awards.by": "Diselenggarakan oleh {org}", "awards.viewCert": "Lihat sertifikat",
       "awards.certAria": "Lihat sertifikat {title}", "awards.certAlt": "Sertifikat {title} {event}",
 
@@ -133,7 +133,7 @@
 
     en: {
       "meta.title": "Muhammad Raihan Akbar | Portfolio",
-      "meta.desc": "Portfolio of Muhammad Raihan Akbar, an Informatics student at Gunadarma University focused on Python, Data Science, and NLP.",
+      "meta.desc": "Portfolio of Muhammad Raihan Akbar, an Informatics student at Gunadarma University focused on Python, AI & computer vision, front end, and IoT.",
       "lang.label": "Choose language", "lang.switched": "Language switched to English",
 
       "nav.aria": "Main navigation", "nav.open": "Open menu", "nav.close": "Close menu",
@@ -147,7 +147,7 @@
       "hero.drag": "Drag the card · double-tap to flip",
       "idc.aria": "Muhammad Raihan Akbar's ID card. You can drag and swing it.",
       "idc.tag": "LAB ASSISTANT", "idc.backTag": "CONTACT", "idc.hi": "Hello!",
-      "idc.text": "Thanks for stopping by. Want to talk about data, NLP, or a collaboration?",
+      "idc.text": "Thanks for stopping by. Want to talk about AI, IoT, robotics, or a collaboration?",
       "idc.flip": "Double-tap to flip", "idc.uni": "GUNADARMA<br>UNIVERSITY",
 
       "about.eyebrow": "Get to know me", "about.title": "About Me",
@@ -158,7 +158,7 @@
       "skills.aria": "Skill category filter", "skills.all": "All",
 
       "projects.eyebrow": "Selected work", "projects.title": "Projects",
-      "projects.sub": "Projects I have worked on, from an NLP model to the AI chatbot on this website.",
+      "projects.sub": "Projects I have worked on, from AI computer vision and web apps to IoT and a line follower robot.",
       "projects.view": "View details", "projects.viewAria": "View details of {title}",
       "projects.soonTitle": "Next project", "projects.soonText": "Work in progress. Stay tuned, or invite me to collaborate.",
       "detail.back": "Back to Projects", "detail.code": "View Code", "detail.ask": "Ask the AI about this project",
@@ -182,7 +182,7 @@
       "org.coverAria": "View {n} photos of {title}", "org.others": "Other organizations", "org.sheetAria": "Organization activities panel",
 
       "awards.eyebrow": "Achievements", "awards.title": "Awards & Competitions",
-      "awards.sub": "Competitions I have joined to put my programming skills to the test.",
+      "awards.sub": "Competitions I have joined, from AI and programming to digital business.",
       "awards.badge": "Finalist", "awards.by": "Organised by {org}", "awards.viewCert": "View certificate",
       "awards.certAria": "View the {title} certificate", "awards.certAlt": "{title} certificate, {event}",
 

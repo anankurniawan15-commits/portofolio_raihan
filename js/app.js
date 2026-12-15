@@ -151,6 +151,60 @@
         <g transform="translate(110,300) scale(.6)" fill="#9a8aff"><path d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" opacity=".7"/></g>
       </svg>`;
     }
+    const bg = (c1, glow, gx, gy) => `<defs><linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="#090b24"/></linearGradient>
+        <radialGradient id="${id}b" cx="${gx}" cy="${gy}" r=".7"><stop offset="0" stop-color="${glow}" stop-opacity=".35"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient></defs>
+        <rect width="640" height="400" fill="url(#${id}a)"/><rect width="640" height="400" fill="url(#${id}b)"/>`;
+    const mono = 'font-family="JetBrains Mono, monospace"';
+    if (type === "vision") {
+      return `<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg("#1a1550", "#3fd9e6", ".8", ".15")}
+        <rect x="60" y="50" width="300" height="300" rx="18" fill="#0b0e2b" stroke="#2a2f6b"/>
+        <circle cx="210" cy="175" r="62" fill="#1b2160"/><rect x="138" y="244" width="144" height="80" rx="40" fill="#1b2160"/>
+        <path d="M130 100 h26 M130 100 v26 M290 100 h-26 M290 100 v26 M130 262 h26 M130 262 v-26 M290 262 h-26 M290 262 v-26" stroke="#3fd9e6" stroke-width="4" fill="none" stroke-linecap="round"/>
+        ${[[184, 162], [236, 162], [210, 190], [192, 212], [228, 212]].map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#9a8aff"/>`).join("")}
+        <rect x="132" y="66" width="86" height="22" rx="6" fill="#3fd9e6"/><text x="142" y="81" ${mono} font-size="11" fill="#090b24">SELF 0.92</text>
+        ${[["Face AI", "#3fd9e6"], ["Voice AI", "#9a8aff"], ["Intent AI", "#ff7ab8"], ["Risk AI", "#ffc65c"]].map((m, i) => `<g transform="translate(400,${72 + i * 46})"><rect width="180" height="32" rx="10" fill="#141a4a" stroke="#2f3577"/><circle cx="18" cy="16" r="5" fill="${m[1]}"/><text x="32" y="20.5" ${mono} font-size="12" fill="#e9ebff">${m[0]}</text></g>`).join("")}
+        <g transform="translate(400,272)"><rect width="180" height="40" rx="12" fill="#0e3a2f" stroke="#3fe0a0"/><text x="90" y="25" text-anchor="middle" ${mono} font-weight="700" font-size="14" fill="#3fe0a0">ALLOW · REVIEW · DENY</text></g>
+      </svg>`;
+    }
+    if (type === "web") {
+      return `<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg("#12204f", "#7d6bff", ".15", ".1")}
+        <rect x="50" y="44" width="540" height="312" rx="16" fill="#0b0e2b" stroke="#2a2f6b"/>
+        <circle cx="74" cy="66" r="5" fill="#ff6b8b"/><circle cx="90" cy="66" r="5" fill="#ffc65c"/><circle cx="106" cy="66" r="5" fill="#3fe0a0"/>
+        <rect x="130" y="58" width="300" height="16" rx="8" fill="#141a4a"/><text x="142" y="70" ${mono} font-size="10" fill="#8a90c0">cekguard.edu/scan</text>
+        <line x1="50" y1="88" x2="590" y2="88" stroke="#2a2f6b"/>
+        <rect x="74" y="108" width="300" height="120" rx="12" fill="#141a4a"/>
+        <rect x="90" y="126" width="180" height="8" rx="4" fill="#a6abd3"/><rect x="90" y="144" width="90" height="12" rx="4" fill="#ff7ab8" opacity=".85"/><rect x="186" y="146" width="120" height="8" rx="4" fill="#6d729c"/>
+        <rect x="90" y="166" width="70" height="12" rx="4" fill="#ffc65c" opacity=".85"/><rect x="166" y="168" width="150" height="8" rx="4" fill="#6d729c"/>
+        <rect x="90" y="196" width="96" height="22" rx="8" fill="#7d6bff"/><text x="104" y="211" ${mono} font-size="11" fill="#fff">Analisis</text>
+        <g transform="translate(400,108)"><rect width="166" height="120" rx="12" fill="#141a4a"/><circle cx="83" cy="58" r="36" fill="none" stroke="#2f3577" stroke-width="10"/>
+        <circle cx="83" cy="58" r="36" fill="none" stroke="#ff6b8b" stroke-width="10" stroke-dasharray="170 230" transform="rotate(-90 83 58)"/><text x="83" y="64" text-anchor="middle" ${mono} font-weight="700" font-size="18" fill="#e9ebff">78</text><text x="83" y="110" text-anchor="middle" ${mono} font-size="11" fill="#ff6b8b">BAHAYA</text></g>
+        ${["Teks", "CekLink", "YouTube", "Kuis", "AI Tutor"].map((l, i) => `<g transform="translate(${74 + i * 100},252)"><rect width="88" height="30" rx="15" fill="${i === 1 ? "#7d6bff" : "#141a4a"}" stroke="#2f3577"/><text x="44" y="19.5" text-anchor="middle" ${mono} font-size="11" fill="#e9ebff">${l}</text></g>`).join("")}
+        <rect x="74" y="300" width="492" height="34" rx="10" fill="#0e3a2f" opacity=".7"/><text x="90" y="321" ${mono} font-size="11" fill="#3fe0a0">WCAG 2.2 AA · 0 pelanggaran</text>
+      </svg>`;
+    }
+    if (type === "iot") {
+      return `<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg("#0f2a3f", "#3fe0a0", ".85", ".85")}
+        <rect x="60" y="120" width="150" height="110" rx="12" fill="#0b0e2b" stroke="#2a2f6b"/><text x="135" y="134" text-anchor="middle" ${mono} font-size="11" fill="#8a90c0">ESP32</text>
+        <rect x="96" y="156" width="78" height="50" rx="6" fill="#141a4a" stroke="#3fd9e6"/>${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${100 + i * 12}" y="210" width="4" height="12" fill="#6c7199"/><rect x="${100 + i * 12}" y="140" width="4" height="12" fill="#6c7199"/>`).join("")}
+        ${[["DS18B20", 70], ["SHT31", 200], ["Reed", 300]].map((m, i) => `<g transform="translate(${m[1] - 10},300)"><rect width="96" height="30" rx="8" fill="#141a4a" stroke="#2f3577"/><text x="48" y="19.5" text-anchor="middle" ${mono} font-size="11" fill="#e9ebff">${m[0]}</text></g><path d="M${m[1] + 38} 300 L135 232" stroke="#3fd9e6" stroke-width="1.5" stroke-dasharray="3 4"/>`).join("")}
+        <path d="M212 170 C 270 170, 270 110, 330 110" stroke="#3fe0a0" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+        <g transform="translate(330,60)"><rect width="250" height="190" rx="14" fill="#0b0e2b" stroke="#2a2f6b"/>
+        <text x="18" y="30" ${mono} font-size="11" fill="#8a90c0">Paspor batch · Ayam #A12</text>
+        <polyline points="18,140 58,128 98,134 138,96 178,88 218,70" fill="none" stroke="#ffc65c" stroke-width="3"/>
+        <line x1="18" y1="110" x2="232" y2="110" stroke="#ff6b8b" stroke-dasharray="4 4"/><text x="200" y="104" ${mono} font-size="9" fill="#ff6b8b">5°C</text>
+        ${[["Aman", "#3fe0a0"], ["Waspada", "#ffc65c"], ["Tahan", "#ff6b8b"]].map((m, i) => `<g transform="translate(${18 + i * 76},156)"><rect width="68" height="22" rx="11" fill="${m[1]}" opacity="${i === 1 ? 1 : 0.3}"/><text x="34" y="15" text-anchor="middle" ${mono} font-size="10" fill="#090b24">${m[0]}</text></g>`).join("")}</g>
+        <g transform="translate(470,280)"><rect width="70" height="70" rx="8" fill="#e9ebff"/>${[[8, 8], [42, 8], [8, 42]].map((p) => `<rect x="${p[0]}" y="${p[1]}" width="20" height="20" fill="#090b24"/>`).join("")}<rect x="44" y="44" width="8" height="8" fill="#090b24"/><rect x="56" y="54" width="8" height="8" fill="#090b24"/></g>
+      </svg>`;
+    }
+    if (type === "robot") {
+      return `<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg("#1d1a4a", "#ffc65c", ".5", ".95")}
+        <path d="M40 330 C 160 330, 160 120, 300 120 S 480 300, 600 160" stroke="#e9ebff" stroke-width="18" fill="none" stroke-linecap="round" opacity=".9"/>
+        <g transform="translate(262,86) rotate(8)"><rect width="120" height="80" rx="14" fill="#141a4a" stroke="#9a8aff" stroke-width="2"/>
+        <rect x="-10" y="6" width="16" height="30" rx="4" fill="#2f3577"/><rect x="-10" y="44" width="16" height="30" rx="4" fill="#2f3577"/><rect x="114" y="6" width="16" height="30" rx="4" fill="#2f3577"/><rect x="114" y="44" width="16" height="30" rx="4" fill="#2f3577"/>
+        <rect x="30" y="20" width="60" height="40" rx="6" fill="#0b0e2b" stroke="#3fd9e6"/>${[0, 1, 2, 3, 4].map((i) => `<circle cx="${20 + i * 20}" cy="88" r="5" fill="${i === 2 ? "#ff6b8b" : "#3fe0a0"}"/>`).join("")}</g>
+        <g transform="translate(420,300)"><rect width="170" height="34" rx="10" fill="#141a4a" stroke="#2f3577"/><text x="14" y="22" ${mono} font-size="12" fill="#e9ebff">sensor → motor</text></g>
+      </svg>`;
+    }
     return "";
   }
 
